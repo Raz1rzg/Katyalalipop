@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0b2e">
+  <title>С Днём Рождения 🎉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Конфетти ===== -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ===== Летающие шарики ===== -->
+  <div class="balloons" aria-hidden="true">
+    <span class="balloon" style="--x:6%;  --d:0s;   --c:#ff5e8a; --s:1.0; --t:15s"></span>
+    <span class="balloon" style="--x:18%; --d:3.5s; --c:#4cc9f0; --s:0.8; --t:18s"></span>
+    <span class="balloon" style="--x:31%; --d:7s;   --c:#ffd166; --s:1.2; --t:17s"></span>
+    <span class="balloon" style="--x:44%; --d:1.5s; --c:#8b5cf6; --s:0.9; --t:20s"></span>
+    <span class="balloon" style="--x:58%; --d:5s;   --c:#f72585; --s:1.1; --t:16s"></span>
+    <span class="balloon" style="--x:71%; --d:9s;   --c:#43e97b; --s:0.85;--t:19s"></span>
+    <span class="balloon" style="--x:84%; --d:2.5s; --c:#ff9ec4; --s:1.05;--t:14s"></span>
+    <span class="balloon" style="--x:93%; --d:6.5s; --c:#ffd166; --s:0.75;--t:21s"></span>
+  </div>
+
+  <!-- ===== Конверт ===== -->
+  <main class="scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть поздравительную открытку">
+      <div class="env-back"></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">❤</div>
+    </div>
+    <p class="hint" id="hint">Нажми на конверт</p>
+  </main>
+
+  <!-- ===== Сама открытка ===== -->
+  <div class="card" id="card" role="dialog" aria-modal="true" aria-label="Поздравление">
+    <div class="card-inner">
+      <button class="close" id="closeBtn" aria-label="Закрыть открытку">✕</button>
+
+      <div class="card-emoji">🎂</div>
+
+      <h1 class="card-title">С Днём Рождения,<br>Катя!</h1>
+
+      <p class="card-text">
+        Моя булочка, запеканочка ты моя сладенькая. Вот тебе и стукнуло 16 годиков зайке моей любимой, желаю тебе конечно же счастья, здоровья самое главное и нервишков поменьше, а то ты у меня любишь понервничать, еще хочу тебе пожелать успехов в твоей учебе чтобы ты стала у меня самым самым крутым ветеринаром, я в тебя верю больше чем кто либо, ты всего у меня достигнешь чего хочешь!!!💝
+      </p>
+      <p class="card-text">
+        Спасибо, что ты есть. Оставайся такой же красивой, искренней и милой ✨
+      </p>
+
+      <!-- ⏳ Живой счётчик с 16-летия (МСК) -->
+      <div class="age-counter" id="ageCounter">
+        <span class="age-label">Столько уже тебе 16:</span>
+        <span class="age-digits" id="ageDigits">00:00:00</span>
+      </div>
+
+      <!-- 🎬 ВИДЕО КОНТЕЙНЕР -->
+      <div class="media-wrapper">
+        <div class="media">
+          <div class="media-ph">
+            <span style="font-size:26px">🎬</span>
+            <span>Здесь будет ваше видео</span>
+          </div>
+          
+          <video 
+            src="ooiBrEVv3RniGBABsJFmAIPajaUETYoRIDyZ4.mp4" 
+            controls 
+            playsinline 
+            preload="metadata" 
+            webkit-playsinline
+          ></video>
+        </div>
+      </div>
+
+      <p class="sign">С любовью ❤</p>
+
+      <!-- Панель кнопок -->
+      <div class="actions">
+        <button class="btn btn-gift" id="giftBtn">🎁 Подарок</button>
+        <button class="btn btn-wish" id="wishesBtn">💫 Пожелания</button>
+        <button class="btn" id="moreBtn">🎉 Ещё конфетти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Модальное окно (подарок / пожелания) ===== -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+
+      <!-- Секция "Подарок" -->
+      <div class="modal-section" id="modalGift">
+        <h2>🎁 Твой подарок</h2>
+        <p class="gift-text">
+          А вот остальные подарочки моя булочка получит завтра 🥰
+        </p>
+      </div>
+
+      <!-- Секция "Пожелания" -->
+      <div class="modal-section" id="modalWishes" style="display:none">
+        <h2>💫 Пожелания</h2>
+        <p id="wishText">Нажми кнопку ниже, чтобы получить пожелание!</p>
+        <button class="btn btn-small" id="newWishBtn">Ещё пожелание</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js.js"></script>
+</body>
+</html>
